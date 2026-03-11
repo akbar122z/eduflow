@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow - Sistem Manajemen Dokumen Sekolah</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        /* Reset dan variabel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-light: #60A5FA;
+            --secondary: #8B5CF6;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --light-gray: #94A3B8;
+            --soft-gray: #F1F5F9;
+            --background: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #E2E8F0;
+        }
+
+        body {
+            background: var(--background);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animasi global */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .zoom-in {
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            overflow: hidden;
+        }
+
+        .login-page::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 440px;
+            padding: 48px 40px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-illustration {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-illustration svg {
+            width: 80px;
+            height: 80px;
+            fill: url(#gradient);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header p {
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 16px 16px 52px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+            transform: scale(1.02);
+        }
+
+        .input-group input:focus + .input-icon {
+            fill: var(--primary);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .btn-login::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-login:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(59,130,246,0.5);
+        }
+
+        .btn-login.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .btn-login.loading::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .demo-accounts {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--soft-gray);
+            border-radius: 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .demo-accounts p {
+            margin: 8px 0;
+            color: var(--dark);
+        }
+
+        .demo-accounts strong {
+            color: var(--primary);
+            background: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Dashboard Container */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: var(--background);
+            position: relative;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        /* Modern Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: var(--white);
+            box-shadow: 5px 0 30px -15px rgba(0,0,0,0.1);
+            z-index: 40;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-280px);
+        }
+
+        .sidebar-header {
+            padding: 30px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--soft-gray);
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .user-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .sidebar-menu {
+            padding: 24px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            color: var(--gray);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, rgba(59,130,246,0.1), transparent);
+            border-radius: 14px;
+            transition: width 0.3s;
+        }
+
+        .menu-item:hover::before {
+            width: 100%;
+        }
+
+        .menu-item:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 20px -8px rgba(59,130,246,0.5);
+        }
+
+        .menu-item svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            fill: currentColor;
+        }
+
+        .menu-item.logout {
+            margin-top: 30px;
+            color: var(--danger);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .menu-item.logout:hover {
+            background: rgba(239,68,68,0.1);
+            color: var(--danger);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            transition: margin-left 0.3s;
+            min-height: 100vh;
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -8px rgba(59,130,246,0.5);
+            transition: all 0.3s;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modern Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 5px 20px -10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -15px rgba(59,130,246,0.3);
+            border-color: var(--primary-light);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59,130,246,0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover::after {
+            opacity: 1;
+        }
+
+        .stat-info h3 {
+            color: var(--gray);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+            animation: counter 0.6s ease-out;
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: url(#gradient);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 20px -10px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Document Cards */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .doc-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 30px -15px rgba(59,130,246,0.3);
+        }
+
+        .doc-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .doc-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--soft-gray);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doc-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+        }
+
+        .doc-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .doc-info p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .doc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .doc-status {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .status-approved {
+            background: rgba(16,185,129,0.1);
+            color: var(--success);
+        }
+
+        .status-revision {
+            background: rgba(239,68,68,0.1);
+            color: var(--danger);
+        }
+
+        .status-pending {
+            background: rgba(245,158,11,0.1);
+            color: var(--warning);
+        }
+
+        .doc-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .doc-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: var(--soft-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .doc-action:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .doc-action:hover svg {
+            stroke: white;
+            fill: white;
+        }
+
+        .doc-action svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--gray);
+            stroke-width: 2;
+            fill: none;
+            transition: all 0.3s;
+        }
+
+        .doc-action.download:hover {
+            background: var(--success);
+        }
+
+        .doc-action.preview:hover {
+            background: var(--primary);
+        }
+
+        /* Modern Upload Area */
+        .upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 24px;
+            padding: 50px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--soft-gray);
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(59,130,246,0.05);
+            transform: scale(1.02);
+        }
+
+        .upload-area svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--gray);
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover svg {
+            fill: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .upload-area h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .upload-progress {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .upload-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+
+        /* Modern Table */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px;
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        tr {
+            transition: all 0.3s;
+        }
+
+        tr:hover {
+            background: var(--soft-gray);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px -10px rgba(0,0,0,0.2);
+        }
+
+        /* Preview Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: zoomIn 0.3s;
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: var(--danger);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Document Preview */
+        .preview-container {
+            background: var(--soft-gray);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .preview-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .preview-icon svg {
+            width: 60px;
+            height: 60px;
+            fill: white;
+        }
+
+        .preview-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .preview-meta {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .preview-btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .preview-btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .preview-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -8px rgba(59,130,246,0.5);
+        }
+
+        .preview-btn.secondary {
+            background: var(--soft-gray);
+            color: var(--dark);
+        }
+
+        .preview-btn.secondary:hover {
+            background: var(--border);
+            transform: translateY(-3px);
+        }
+
+        .preview-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--soft-gray);
+            border-radius: 16px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* User Modal */
+        .user-modal-content {
+            max-width: 500px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px 24px;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1001;
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .toast-message {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            white-space: nowrap;
+            margin-bottom: 8px;
+            z-index: 10;
+            animation: fadeIn 0.2s;
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, var(--border) 25%, var(--soft-gray) 50%, var(--border) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Form Styles */
+        .form-row {
+            margin-bottom: 20px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus,
+        .form-row textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+            transform: scale(1.02);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-280px);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                padding-top: 80px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toast {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                transform: translateY(400px);
+            }
+
+            .toast.show {
+                transform: translateY(0);
+            }
+
+            .preview-actions {
+                flex-direction: column;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Gradient Definition */
+        svg defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-info {
+            background: rgba(59,130,246,0.1);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(16,185,129,0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245,158,11,0.1);
+            color: var(--warning);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- SVG Gradients -->
+    <svg style="position: absolute; width: 0; height: 0;">
+        <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-card fade-in">
+            <div class="login-illustration">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16v2H4V4zm2 4h12v2H6V8zm10 4H8v2h8v-2zm2-8h2v16h-2V4zM4 20h14v2H4v-2z"/>
+                </svg>
+            </div>
+            <div class="login-header">
+                <h1>EduFlow</h1>
+                <p>Welcome back! Please login to your account.</p>
+            </div>
+
+            <div id="loginError" class="hidden" style="background: rgba(239,68,68,0.1); color: var(--danger); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 500;"></div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+            </form>
+
+            <div class="demo-accounts">
+                <p><strong>Demo Accounts</strong></p>
+                <p>👑 Ketua: ketua / ketua123</p>
+                <p>📋 Sekretaris: sekretaris / sekretaris123</p>
+                <p>🎪 Anggota Acara: anggota_acara / anggota123</p>
+                <p>📢 Anggota Humas: anggota_humas / anggota123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>EduFlow</h2>
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="userAvatar">JD</div>
+                    <div class="user-info">
+                        <h4 id="userFullName">John Doe</h4>
+                        <p id="userRole">Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="dashboard">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                    </svg>
+                    Dashboard
+                </div>
+                <div class="menu-item" data-page="documents">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/>
+                    </svg>
+                    Dokumen
+                </div>
+                <div class="menu-item" data-page="upload">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                    </svg>
+                    Upload
+                </div>
+                <div class="menu-item" data-page="notifications">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    Notifikasi
+                </div>
+                <div class="menu-item" id="usersMenu" data-page="users" style="display: none;">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-1 .05 1.16.84 2 1.87 2 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                    Kelola Pengguna
+                </div>
+                <div class="menu-item logout" id="logoutBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                    </svg>
+                    Logout
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <!-- Content will be loaded dynamically -->
+            <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                <div class="skeleton" style="width: 300px; height: 200px; border-radius: 24px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="previewTitle">Preview Dokumen</h3>
+                <button class="close-modal" onclick="hidePreviewModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="previewBody">
+                <!-- Content will be filled dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content user-modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah User Baru</h3>
+                <button class="close-modal" onclick="hideModal('userModal')">&times;</button>
+            </div>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                
+                <div class="form-row">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="userNama" required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Username</label>
+                    <input type="text" id="userUsername" required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Password</label>
+                    <input type="password" id="userPassword" required>
+                    <small style="color: var(--gray); margin-top: 5px; display: block;">Kosongkan jika tidak diubah (saat edit)</small>
+                </div>
+                
+                <div class="form-row">
+                    <label>Divisi</label>
+                    <select id="userDivisi" required>
+                        <option value="Ketua">Ketua</option>
+                        <option value="Sekretaris">Sekretaris</option>
+                        <option value="Bendahara">Bendahara</option>
+                        <option value="Divisi Acara">Divisi Acara</option>
+                        <option value="Divisi Humas">Divisi Humas</option>
+                        <option value="Divisi Dokumentasi">Divisi Dokumentasi</option>
+                        <option value="Divisi Perlengkapan">Divisi Perlengkapan</option>
+                        <option value="Divisi Konsumsi">Divisi Konsumsi</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <label>Jabatan</label>
+                    <input type="text" id="userJabatan" required>
+                </div>
+                
+                <div class="form-row">
+                    <label>Role</label>
+                    <select id="userRole" required>
+                        <option value="anggota">Anggota</option>
+                        <option value="ketua">Ketua</option>
+                        <option value="sekretaris">Sekretaris</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-login" style="width: 100%;">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-message" id="toastMessage">Berhasil!</div>
+    </div>
+
+    <script>
+        // Data Storage
+        let users = [
+            { id: 1, nama: 'Ahmad Sulaiman', username: 'ketua', password: 'ketua123', divisi: 'Ketua', jabatan: 'Ketua Organisasi', role: 'ketua' },
+            { id: 2, nama: 'Siti Nurhaliza', username: 'sekretaris', password: 'sekretaris123', divisi: 'Sekretaris', jabatan: 'Sekretaris', role: 'sekretaris' },
+            { id: 3, nama: 'Muhammad Rizki', username: 'bendahara', password: 'bendahara123', divisi: 'Bendahara', jabatan: 'Bendahara', role: 'anggota' },
+            { id: 4, nama: 'Rina Wulandari', username: 'anggota_acara', password: 'anggota123', divisi: 'Divisi Acara', jabatan: 'Koordinator', role: 'anggota' },
+            { id: 5, nama: 'Budi Santoso', username: 'anggota_humas', password: 'anggota123', divisi: 'Divisi Humas', jabatan: 'Anggota', role: 'anggota' },
+            { id: 6, nama: 'Dewi Lestari', username: 'anggota_dokumentasi', password: 'anggota123', divisi: 'Divisi Dokumentasi', jabatan: 'Dokumentasi', role: 'anggota' }
+        ];
+
+        let documents = [
+            { 
+                id: 1, 
+                judul: 'Laporan Kegiatan Acara', 
+                jenis: 'Laporan Kegiatan', 
+                divisi: 'Divisi Acara', 
+                uploader: 4, 
+                status: 'Disetujui', 
+                tglUpload: '2024-03-10', 
+                komentar: [],
+                fileType: 'pdf',
+                fileSize: '2.4 MB',
+                uploaderName: 'Rina Wulandari',
+                deskripsi: 'Laporan lengkap kegiatan acara yang telah dilaksanakan pada tanggal 5 Maret 2024'
+            },
+            { 
+                id: 2, 
+                judul: 'Proposal Kegiatan', 
+                jenis: 'Proposal', 
+                divisi: 'Divisi Acara', 
+                uploader: 4, 
+                status: 'Perlu revisi', 
+                tglUpload: '2024-03-09', 
+                komentar: ['Perbaiki anggaran'],
+                fileType: 'docx',
+                fileSize: '1.8 MB',
+                uploaderName: 'Rina Wulandari',
+                deskripsi: 'Proposal kegiatan untuk acara tahunan sekolah'
+            },
+            { 
+                id: 3, 
+                judul: 'LPJ Humas', 
+                jenis: 'LPJ', 
+                divisi: 'Divisi Humas', 
+                uploader: 5, 
+                status: 'Sudah dikumpulkan', 
+                tglUpload: '2024-03-08', 
+                komentar: [],
+                fileType: 'xlsx',
+                fileSize: '3.2 MB',
+                uploaderName: 'Budi Santoso',
+                deskripsi: 'Laporan Pertanggungjawaban Divisi Humas periode Januari-Maret 2024'
+            }
+        ];
+
+        let notifications = [
+            { id: 1, judul: 'Pengingat Laporan', pesan: 'Divisi Acara belum mengumpulkan laporan', tipe: 'warning', targetDivisi: 'Divisi Acara', tglKirim: '2024-03-11' }
+        ];
+
+        let currentUser = null;
+
+        // Helper Functions
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.style.borderLeftColor = type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--warning)';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function animateNumber(element, start, end, duration) {
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    element.textContent = end;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.round(current);
+                }
+            }, 16);
+        }
+
+        // Login Function
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            const loginBtn = document.getElementById('loginBtn');
+
+            loginBtn.classList.add('loading');
+            loginBtn.textContent = '';
+
+            setTimeout(() => {
+                const user = users.find(u => u.username === username && u.password === password);
+
+                if (user) {
+                    currentUser = user;
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('dashboard').classList.add('active');
+                    
+                    // Update user profile
+                    document.getElementById('userFullName').textContent = user.nama;
+                    document.getElementById('userRole').textContent = user.jabatan;
+                    document.getElementById('userAvatar').textContent = user.nama.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+                    // Show/hide users menu
+                    document.getElementById('usersMenu').style.display = user.role === 'sekretaris' ? 'flex' : 'none';
+
+                    // Load dashboard
+                    if (user.role === 'ketua') {
+                        loadKetuaDashboard();
+                    } else {
+                        loadDivisiDashboard();
+                    }
+
+                    showToast('Selamat datang, ' + user.nama + '!');
+                    errorDiv.classList.add('hidden');
+                } else {
+                    errorDiv.textContent = 'Username atau password salah!';
+                    errorDiv.classList.remove('hidden');
+                }
+
+                loginBtn.classList.remove('loading');
+                loginBtn.textContent = 'Sign In';
+            }, 1500);
+        });
+
+        // Preview Modal Functions
+        function showPreviewModal(doc) {
+            const uploader = users.find(u => u.id === doc.uploader) || { nama: doc.uploaderName };
+            
+            // File icon based on type
+            const fileIcons = {
+                pdf: '<path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>',
+                docx: '<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>',
+                xlsx: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>'
+            };
+
+            document.getElementById('previewTitle').textContent = 'Preview Dokumen';
+            document.getElementById('previewBody').innerHTML = `
+                <div class="preview-container">
+                    <div class="preview-icon">
+                        <svg viewBox="0 0 24 24">
+                            ${fileIcons[doc.fileType] || fileIcons.docx}
+                        </svg>
+                    </div>
+                    <h2 class="preview-title">${doc.judul}</h2>
+                    <p class="preview-meta">${doc.jenis} • ${doc.fileType.toUpperCase()} • ${doc.fileSize}</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Divisi</div>
+                            <div class="info-value">${doc.divisi}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Upload oleh</div>
+                            <div class="info-value">${uploader?.nama || doc.uploaderName}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Tanggal</div>
+                            <div class="info-value">${formatDate(doc.tglUpload)}</div>
+                        </div>
+                    </div>
+
+                    <div style="margin: 20px 0; padding: 20px; background: var(--soft-gray); border-radius: 16px;">
+                        <p style="color: var(--gray); line-height: 1.6;">${doc.deskripsi || 'Tidak ada deskripsi'}</p>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button class="preview-btn primary" onclick="downloadDocument(${doc.id})">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                            </svg>
+                            Download Dokumen
+                        </button>
+                        <button class="preview-btn secondary" onclick="hidePreviewModal()">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                            </svg>
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal('previewModal');
+        }
+
+        function hidePreviewModal() {
+            hideModal('previewModal');
+        }
+
+        // Enhanced View and Download Functions
+        window.viewDocument = function(id) {
+            const doc = documents.find(d => d.id === id);
+            if (doc) {
+                showPreviewModal(doc);
+            }
+        };
+
+        window.downloadDocument = function(id) {
+            const doc = documents.find(d => d.id === id);
+            if (doc) {
+                // Simulasi download
+                showToast(`Mendownload "${doc.judul}"...`);
+                
+                // Simulasi proses download
+                setTimeout(() => {
+                    showToast(`✅ "${doc.judul}" berhasil didownload!`);
+                    
+                    // Log aktivitas download
+                    console.log(`Downloaded: ${doc.judul} by ${currentUser.nama}`);
+                }, 2000);
+            }
+        };
+
+        // Load Ketua Dashboard
+        function loadKetuaDashboard() {
+            const content = document.getElementById('mainContent');
+            
+            const totalDokumen = documents.length;
+            const dokumenDisetujui = documents.filter(d => d.status === 'Disetujui').length;
+            const dokumenRevisi = documents.filter(d => d.status === 'Perlu revisi').length;
+            const divisiList = ['Divisi Acara', 'Divisi Humas', 'Divisi Dokumentasi', 'Divisi Perlengkapan', 'Divisi Konsumsi'];
+            const divisiBelumKumpul = divisiList.filter(divisi => !documents.some(d => d.divisi === divisi));
+
+            content.innerHTML = `
+                <div class="fade-in">
+                    <h1 style="font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 30px; letter-spacing: -0.5px;">
+                        Welcome back, ${currentUser.nama.split(' ')[0]}! 👋
+                    </h1>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Total Dokumen</h3>
+                                <div class="stat-number" id="statTotal">${totalDokumen}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Disetujui</h3>
+                                <div class="stat-number" id="statApproved">${dokumenDisetujui}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Perlu Revisi</h3>
+                                <div class="stat-number" id="statRevision">${dokumenRevisi}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Belum Lapor</h3>
+                                <div class="stat-number" id="statPending">${divisiBelumKumpul.length}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>📄 Dokumen Terbaru</h3>
+                            <span class="badge badge-info" style="padding: 8px 16px;">${documents.length} Total</span>
+                        </div>
+                        <div class="documents-grid">
+                            ${documents.map(doc => {
+                                const uploader = users.find(u => u.id === doc.uploader);
+                                const fileIcons = {
+                                    pdf: '<path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>',
+                                    docx: '<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>',
+                                    xlsx: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>'
+                                };
+                                return `
+                                    <div class="doc-card">
+                                        <div class="doc-header">
+                                            <div class="doc-icon">
+                                                <svg viewBox="0 0 24 24">
+                                                    ${fileIcons[doc.fileType] || fileIcons.docx}
+                                                </svg>
+                                            </div>
+                                            <div class="doc-info">
+                                                <h4>${doc.judul}</h4>
+                                                <p>${doc.divisi} • ${uploader?.nama || 'Unknown'}</p>
+                                            </div>
+                                        </div>
+                                        <div class="doc-footer">
+                                            <span class="doc-status status-${doc.status === 'Disetujui' ? 'approved' : doc.status === 'Perlu revisi' ? 'revision' : 'pending'}">
+                                                ${doc.status}
+                                            </span>
+                                            <div class="doc-actions">
+                                                <button class="doc-action preview tooltip" data-tooltip="Preview" onclick="viewDocument(${doc.id})">
+                                                    <svg viewBox="0 0 24 24">
+                                                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="doc-action download tooltip" data-tooltip="Download" onclick="downloadDocument(${doc.id})">
+                                                    <svg viewBox="0 0 24 24">
+                                                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                                                    </svg>
+                                                </button>
+                                                ${(currentUser.role === 'ketua' || doc.uploader === currentUser.id) ? `
+                                                    <button class="doc-action tooltip" data-tooltip="Edit" onclick="editDocument(${doc.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                                        </svg>
+                                                    </button>
+                                                    <button class="doc-action tooltip" data-tooltip="Hapus" onclick="deleteDocument(${doc.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                                        </svg>
+                                                    </button>
+                                                ` : ''}
+                                                ${currentUser.role === 'ketua' ? `
+                                                    <button class="doc-action tooltip" data-tooltip="Update Status" onclick="updateStatus(${doc.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                                        </svg>
+                                                    </button>
+                                                ` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>📢 Kirim Notifikasi</h3>
+                        </div>
+                        <form id="notificationForm">
+                            <div class="form-row">
+                                <label>Judul Notifikasi</label>
+                                <input type="text" id="notifJudul" placeholder="Contoh: Pengingat Laporan" required>
+                            </div>
+                            <div class="form-row">
+                                <label>Pesan</label>
+                                <textarea id="notifPesan" rows="3" placeholder="Tulis pesan notifikasi..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <label>Target Divisi</label>
+                                <select id="notifTarget">
+                                    <option value="">Semua Divisi</option>
+                                    <option value="Divisi Acara">Divisi Acara</option>
+                                    <option value="Divisi Humas">Divisi Humas</option>
+                                    <option value="Divisi Dokumentasi">Divisi Dokumentasi</option>
+                                    <option value="Divisi Perlengkapan">Divisi Perlengkapan</option>
+                                    <option value="Divisi Konsumsi">Divisi Konsumsi</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-login" style="width: 200px;">Kirim</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            // Animate numbers
+            setTimeout(() => {
+                animateNumber(document.getElementById('statTotal'), 0, totalDokumen, 1000);
+                animateNumber(document.getElementById('statApproved'), 0, dokumenDisetujui, 1000);
+                animateNumber(document.getElementById('statRevision'), 0, dokumenRevisi, 1000);
+                animateNumber(document.getElementById('statPending'), 0, divisiBelumKumpul.length, 1000);
+            }, 100);
+
+            // Notification form handler
+            document.getElementById('notificationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                notifications.push({
+                    id: notifications.length + 1,
+                    judul: document.getElementById('notifJudul').value,
+                    pesan: document.getElementById('notifPesan').value,
+                    tipe: 'info',
+                    targetDivisi: document.getElementById('notifTarget').value || null,
+                    tglKirim: new Date().toISOString().split('T')[0]
+                });
+
+                showToast('Notifikasi berhasil dikirim!');
+                this.reset();
+            });
+        }
+
+        // Load Divisi Dashboard
+        function loadDivisiDashboard() {
+            const content = document.getElementById('mainContent');
+            const divisiDocs = documents.filter(d => d.divisi === currentUser.divisi);
+            
+            content.innerHTML = `
+                <div class="fade-in">
+                    <h1 style="font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 30px;">
+                        Dashboard ${currentUser.divisi}
+                    </h1>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Total Dokumen</h3>
+                                <div class="stat-number" id="statTotal">${divisiDocs.length}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Disetujui</h3>
+                                <div class="stat-number" id="statApproved">${divisiDocs.filter(d => d.status === 'Disetujui').length}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h3>Perlu Revisi</h3>
+                                <div class="stat-number" id="statRevision">${divisiDocs.filter(d => d.status === 'Perlu revisi').length}</div>
+                            </div>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>📁 Dokumen Saya</h3>
+                        </div>
+                        <div class="documents-grid">
+                            ${divisiDocs.length === 0 ? 
+                                '<p style="color: var(--gray); text-align: center; padding: 40px;">Belum ada dokumen</p>' : 
+                                divisiDocs.map(doc => `
+                                    <div class="doc-card">
+                                        <div class="doc-header">
+                                            <div class="doc-icon">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="doc-info">
+                                                <h4>${doc.judul}</h4>
+                                                <p>${doc.jenis} • ${formatDate(doc.tglUpload)}</p>
+                                                ${doc.komentar.length > 0 ? 
+                                                    `<small style="color: var(--danger);">💬 ${doc.komentar.join(', ')}</small>` : ''}
+                                            </div>
+                                        </div>
+                                        <div class="doc-footer">
+                                            <span class="doc-status status-${doc.status === 'Disetujui' ? 'approved' : doc.status === 'Perlu revisi' ? 'revision' : 'pending'}">
+                                                ${doc.status}
+                                            </span>
+                                            <div class="doc-actions">
+                                                <button class="doc-action" onclick="viewDocument(${doc.id})">
+                                                    <svg viewBox="0 0 24 24">
+                                                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="doc-action" onclick="downloadDocument(${doc.id})">
+                                                    <svg viewBox="0 0 24 24">
+                                                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')
+                            }
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3>🔔 Notifikasi</h3>
+                        </div>
+                        <div>
+                            ${notifications.filter(n => !n.targetDivisi || n.targetDivisi === currentUser.divisi).length === 0 ? 
+                                '<p style="color: var(--gray); text-align: center; padding: 20px;">Tidak ada notifikasi</p>' : 
+                                notifications.filter(n => !n.targetDivisi || n.targetDivisi === currentUser.divisi).map(notif => `
+                                    <div class="doc-card" style="margin-bottom: 10px;">
+                                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                                            <div>
+                                                <h4 style="margin-bottom: 5px;">${notif.judul}</h4>
+                                                <p style="color: var(--gray);">${notif.pesan}</p>
+                                                <small style="color: var(--light-gray);">${formatDate(notif.tglKirim)}</small>
+                                            </div>
+                                            <span class="badge badge-${notif.tipe}">${notif.tipe}</span>
+                                        </div>
+                                    </div>
+                                `).join('')
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load Documents Page
+        function loadDocumentsPage() {
+            const content = document.getElementById('mainContent');
+            const userDocs = currentUser.role === 'ketua' ? documents : documents.filter(d => d.divisi === currentUser.divisi);
+
+            content.innerHTML = `
+                <div class="fade-in">
+                    <h1 class="page-title">📚 Dokumen</h1>
+
+                    <div class="content-card">
+                        <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                            <input type="text" id="searchInput" placeholder="Cari judul dokumen..." style="flex: 1; padding: 14px 16px; border: 2px solid var(--border); border-radius: 16px;">
+                            <select id="filterDivisi" style="width: 200px; padding: 14px 16px; border: 2px solid var(--border); border-radius: 16px;">
+                                <option value="">Semua Divisi</option>
+                                <option value="Divisi Acara">Divisi Acara</option>
+                                <option value="Divisi Humas">Divisi Humas</option>
+                                <option value="Divisi Dokumentasi">Divisi Dokumentasi</option>
+                                <option value="Divisi Perlengkapan">Divisi Perlengkapan</option>
+                                <option value="Divisi Konsumsi">Divisi Konsumsi</option>
+                            </select>
+                            <button id="searchBtn" class="btn-login" style="width: auto; padding: 14px 30px;">Cari</button>
+                        </div>
+
+                        <div class="documents-grid" id="documentsGrid">
+                            ${userDocs.map(doc => {
+                                const fileIcons = {
+                                    pdf: '<path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>',
+                                    docx: '<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>',
+                                    xlsx: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>'
+                                };
+                                return `
+                                    <div class="doc-card">
+                                        <div class="doc-header">
+                                            <div class="doc-icon">
+                                                <svg viewBox="0 0 24 24">
+                                                    ${fileIcons[doc.fileType] || fileIcons.docx}
+                                                </svg>
+                                            </div>
+                                            <div class="doc-info">
+                                                <h4>${doc.judul}</h4>
+                                                <p>${doc.divisi} • ${doc.jenis}</p>
+                                            </div>
+                                        </div>
+                                        <div class="doc-footer">
+                                            <span class="doc-status status-${doc.status === 'Disetujui' ? 'approved' : doc.status === 'Perlu revisi' ? 'revision' : 'pending'}">
+                                                ${doc.status}
+                                            </span>
+                                            <div class="doc-actions">
+                                                <button class="doc-action preview tooltip" data-tooltip="Preview" onclick="viewDocument(${doc.id})">
+                                                    <svg viewBox="0 0 24 24">
+                                                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                                                    </svg>
+                                                </button>
+                                                <button class="doc-action download tooltip" data-tooltip="Download" onclick="downloadDocument(${doc.id})">
+                                                    <svg viewBox="0 0 24 24">
+                                                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                                                    </svg>
+                                                </button>
+                                                ${(currentUser.role === 'ketua' || doc.uploader === currentUser.id) ? `
+                                                    <button class="doc-action tooltip" data-tooltip="Edit" onclick="editDocument(${doc.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                                        </svg>
+                                                    </button>
+                                                    <button class="doc-action tooltip" data-tooltip="Hapus" onclick="deleteDocument(${doc.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                                        </svg>
+                                                    </button>
+                                                ` : ''}
+                                                ${currentUser.role === 'ketua' ? `
+                                                    <button class="doc-action tooltip" data-tooltip="Update Status" onclick="updateStatus(${doc.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                                        </svg>
+                                                    </button>
+                                                ` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Search functionality
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                const filterDivisi = document.getElementById('filterDivisi').value;
+                
+                let filteredDocs = userDocs;
+                if (searchTerm) filteredDocs = filteredDocs.filter(d => d.judul.toLowerCase().includes(searchTerm));
+                if (filterDivisi) filteredDocs = filteredDocs.filter(d => d.divisi === filterDivisi);
+
+                const fileIcons = {
+                    pdf: '<path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>',
+                    docx: '<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>',
+                    xlsx: '<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>'
+                };
+
+                document.getElementById('documentsGrid').innerHTML = filteredDocs.map(doc => `
+                    <div class="doc-card">
+                        <div class="doc-header">
+                            <div class="doc-icon">
+                                <svg viewBox="0 0 24 24">
+                                    ${fileIcons[doc.fileType] || fileIcons.docx}
+                                </svg>
+                            </div>
+                            <div class="doc-info">
+                                <h4>${doc.judul}</h4>
+                                <p>${doc.divisi} • ${doc.jenis}</p>
+                            </div>
+                        </div>
+                        <div class="doc-footer">
+                            <span class="doc-status status-${doc.status === 'Disetujui' ? 'approved' : doc.status === 'Perlu revisi' ? 'revision' : 'pending'}">
+                                ${doc.status}
+                            </span>
+                            <div class="doc-actions">
+                                <button class="doc-action preview" onclick="viewDocument(${doc.id})">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                                    </svg>
+                                </button>
+                                <button class="doc-action download" onclick="downloadDocument(${doc.id})">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // Load Upload Page
+        function loadUploadPage() {
+            const content = document.getElementById('mainContent');
+            
+            content.innerHTML = `
+                <div class="fade-in">
+                    <h1 class="page-title">📤 Upload Dokumen</h1>
+
+                    <div class="content-card">
+                        <div class="upload-area" id="uploadArea">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                            </svg>
+                            <h4>Upload File</h4>
+                            <p>Drag & drop file atau klik untuk memilih</p>
+                            <small style="color: var(--gray);">PDF, DOC, DOCX, JPG, PNG (Max 10MB)</small>
+                            <div class="upload-progress" style="display: none;" id="uploadProgress">
+                                <div class="upload-progress-bar" id="progressBar"></div>
+                            </div>
+                        </div>
+                        <input type="file" id="fileInput" style="display: none;" accept=".pdf,.doc,.docx,.jpg,.png">
+
+                        <form id="uploadForm" style="margin-top: 30px;">
+                            <div class="form-row">
+                                <label>Judul Dokumen</label>
+                                <input type="text" id="docJudul" placeholder="Contoh: Laporan Kegiatan Acara" required>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Jenis Dokumen</label>
+                                <select id="docJenis" required>
+                                    <option value="Laporan Kegiatan">Laporan Kegiatan</option>
+                                    <option value="Proposal">Proposal</option>
+                                    <option value="LPJ">LPJ</option>
+                                    <option value="Notulensi">Notulensi</option>
+                                    <option value="Surat">Surat</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <label>Divisi</label>
+                                <select id="docDivisi" ${currentUser.role !== 'ketua' ? 'disabled' : ''}>
+                                    ${currentUser.role === 'ketua' ? 
+                                        `<option value="Divisi Acara">Divisi Acara</option>
+                                        <option value="Divisi Humas">Divisi Humas</option>
+                                        <option value="Divisi Dokumentasi">Divisi Dokumentasi</option>
+                                        <option value="Divisi Perlengkapan">Divisi Perlengkapan</option>
+                                        <option value="Divisi Konsumsi">Divisi Konsumsi</option>` :
+                                        `<option value="${currentUser.divisi}">${currentUser.divisi}</option>`
+                                    }
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-login" style="width: 100%;">Upload Dokumen</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            // Upload area handling
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const progressBar = document.getElementById('progressBar');
+            const uploadProgress = document.getElementById('uploadProgress');
+
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--primary)';
+                uploadArea.style.background = 'rgba(59,130,246,0.05)';
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = 'var(--border)';
+                uploadArea.style.background = 'var(--soft-gray)';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--border)';
+                uploadArea.style.background = 'var(--soft-gray)';
+                
+                const file = e.dataTransfer.files[0];
+                if (file) {
+                    simulateUpload(file);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    simulateUpload(file);
+                }
+            });
+
+            function simulateUpload(file) {
+                uploadProgress.style.display = 'block';
+                let width = 0;
+                const interval = setInterval(() => {
+                    width += 10;
+                    progressBar.style.width = width + '%';
+                    if (width >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            uploadProgress.style.display = 'none';
+                            progressBar.style.width = '0%';
+                            showToast('File siap diupload!');
+                        }, 500);
+                    }
+                }, 200);
+            }
+
+            // Form submission
+            document.getElementById('uploadForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fileTypes = ['pdf', 'docx', 'xlsx'];
+                const randomType = fileTypes[Math.floor(Math.random() * fileTypes.length)];
+                const fileSizes = ['1.2 MB', '2.4 MB', '3.1 MB', '4.5 MB'];
+                const randomSize = fileSizes[Math.floor(Math.random() * fileSizes.length)];
+                
+                documents.push({
+                    id: documents.length + 1,
+                    judul: document.getElementById('docJudul').value,
+                    jenis: document.getElementById('docJenis').value,
+                    divisi: document.getElementById('docDivisi').value,
+                    uploader: currentUser.id,
+                    status: 'Sudah dikumpulkan',
+                    tglUpload: new Date().toISOString().split('T')[0],
+                    komentar: [],
+                    fileType: randomType,
+                    fileSize: randomSize,
+                    uploaderName: currentUser.nama,
+                    deskripsi: `Dokumen ${document.getElementById('docJenis').value} dari ${currentUser.divisi}`
+                });
+
+                showToast('Dokumen berhasil diupload!');
+                this.reset();
+            });
+        }
+
+        // Load Notifications Page
+        function loadNotificationsPage() {
+            const content = document.getElementById('mainContent');
+            const userNotifications = notifications.filter(n => !n.targetDivisi || n.targetDivisi === currentUser.divisi);
+
+            content.innerHTML = `
+                <div class="fade-in">
+                    <h1 class="page-title">🔔 Notifikasi</h1>
+
+                    <div class="content-card">
+                        ${userNotifications.length === 0 ? 
+                            '<p style="color: var(--gray); text-align: center; padding: 60px;">Tidak ada notifikasi</p>' : 
+                            userNotifications.map(notif => `
+                                <div class="doc-card" style="margin-bottom: 15px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                                        <div>
+                                            <h4 style="margin-bottom: 8px;">${notif.judul}</h4>
+                                            <p style="color: var(--gray); margin-bottom: 8px;">${notif.pesan}</p>
+                                            <small style="color: var(--light-gray);">${formatDate(notif.tglKirim)}</small>
+                                        </div>
+                                        <span class="badge badge-${notif.tipe}" style="padding: 6px 16px;">${notif.tipe}</span>
+                                    </div>
+                                </div>
+                            `).join('')
+                        }
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load Users Management Page
+        function loadUsersPage() {
+            const content = document.getElementById('mainContent');
+
+            content.innerHTML = `
+                <div class="fade-in">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h1 class="page-title" style="margin-bottom: 0;">👥 Kelola Pengguna</h1>
+                        <button class="btn-login" onclick="showAddUserForm()" style="width: auto; padding: 14px 30px;">+ Tambah User</button>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Username</th>
+                                        <th>Divisi</th>
+                                        <th>Jabatan</th>
+                                        <th>Role</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${users.map(user => `
+                                        <tr>
+                                            <td><strong>${user.nama}</strong></td>
+                                            <td>${user.username}</td>
+                                            <td>${user.divisi}</td>
+                                            <td>${user.jabatan}</td>
+                                            <td>
+                                                <span class="badge badge-${user.role === 'ketua' ? 'success' : user.role === 'sekretaris' ? 'info' : 'warning'}" style="padding: 6px 16px;">
+                                                    ${user.role}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="doc-actions">
+                                                    <button class="doc-action tooltip" data-tooltip="Edit" onclick="editUser(${user.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                                        </svg>
+                                                    </button>
+                                                    <button class="doc-action tooltip" data-tooltip="Hapus" onclick="deleteUser(${user.id})">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Global Functions
+        window.editDocument = (id) => {
+            const doc = documents.find(d => d.id === id);
+            const newJudul = prompt('Edit judul dokumen:', doc.judul);
+            if (newJudul) {
+                doc.judul = newJudul;
+                showToast('Dokumen berhasil diupdate');
+                if (document.querySelector('.menu-item.active').dataset.page === 'documents') loadDocumentsPage();
+            }
+        };
+
+        window.deleteDocument = (id) => {
+            if (confirm('Hapus dokumen ini?')) {
+                documents = documents.filter(d => d.id !== id);
+                showToast('Dokumen berhasil dihapus');
+                if (document.querySelector('.menu-item.active').dataset.page === 'documents') loadDocumentsPage();
+            }
+        };
+
+        window.updateStatus = (id) => {
+            const doc = documents.find(d => d.id === id);
+            const newStatus = prompt('Status (Disetujui/Perlu revisi):', doc.status);
+            if (newStatus && ['Disetujui', 'Perlu revisi'].includes(newStatus)) {
+                doc.status = newStatus;
+                if (newStatus === 'Perlu revisi') {
+                    const komentar = prompt('Komentar revisi:');
+                    if (komentar) doc.komentar.push(komentar);
+                }
+                showToast('Status berhasil diupdate');
+                if (document.querySelector('.menu-item.active').dataset.page === 'documents') loadDocumentsPage();
+            }
+        };
+
+        // User Management Functions
+        window.showAddUserForm = () => {
+            document.getElementById('modalTitle').textContent = 'Tambah User Baru';
+            document.getElementById('userId').value = '';
+            document.getElementById('userForm').reset();
+            showModal('userModal');
+        };
+
+        window.hideModal = (modalId) => {
+            document.getElementById(modalId).classList.remove('active');
+        };
+
+        window.hidePreviewModal = hidePreviewModal;
+
+        window.editUser = (id) => {
+            const user = users.find(u => u.id === id);
+            document.getElementById('modalTitle').textContent = 'Edit User';
+            document.getElementById('userId').value = user.id;
+            document.getElementById('userNama').value = user.nama;
+            document.getElementById('userUsername').value = user.username;
+            document.getElementById('userPassword').value = '';
+            document.getElementById('userDivisi').value = user.divisi;
+            document.getElementById('userJabatan').value = user.jabatan;
+            document.getElementById('userRole').value = user.role;
+            showModal('userModal');
+        };
+
+        window.deleteUser = (id) => {
+            if (id === currentUser.id) {
+                showToast('Tidak bisa menghapus akun sendiri', 'error');
+                return;
+            }
+            if (confirm('Hapus user ini?')) {
+                users = users.filter(u => u.id !== id);
+                showToast('User berhasil dihapus');
+                loadUsersPage();
+            }
+        };
+
+        // User Form Submit
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId').value;
+            const userData = {
+                nama: document.getElementById('userNama').value,
+                username: document.getElementById('userUsername').value,
+                divisi: document.getElementById('userDivisi').value,
+                jabatan: document.getElementById('userJabatan').value,
+                role: document.getElementById('userRole').value
+            };
+
+            if (userId) {
+                // Edit
+                const index = users.findIndex(u => u.id == userId);
+                userData.id = parseInt(userId);
+                userData.password = users[index].password;
+                const newPass = document.getElementById('userPassword').value;
+                if (newPass) userData.password = newPass;
+                users[index] = { ...users[index], ...userData };
+                showToast('User berhasil diupdate');
+            } else {
+                // Add
+                userData.id = users.length + 1;
+                userData.password = document.getElementById('userPassword').value;
+                users.push(userData);
+                showToast('User berhasil ditambahkan');
+            }
+
+            hideModal('userModal');
+            loadUsersPage();
+        });
+
+        // Navigation
+        document.querySelectorAll('.menu-item[data-page]').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+
+                const page = this.dataset.page;
+                switch(page) {
+                    case 'dashboard':
+                        currentUser.role === 'ketua' ? loadKetuaDashboard() : loadDivisiDashboard();
+                        break;
+                    case 'documents': loadDocumentsPage(); break;
+                    case 'upload': loadUploadPage(); break;
+                    case 'notifications': loadNotificationsPage(); break;
+                    case 'users': loadUsersPage(); break;
+                }
+
+                if (window.innerWidth <= 768) sidebar.classList.remove('active');
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Yakin ingin logout?')) {
+                currentUser = null;
+                document.getElementById('dashboard').classList.remove('active');
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('loginForm').reset();
+                showToast('Berhasil logout');
+            }
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Hide error initially
+        document.getElementById('loginError').classList.add('hidden');
+    </script>
+</body>
+</html>
